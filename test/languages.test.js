@@ -25,7 +25,7 @@ test("no two cards say the same thing in any language", () => {
 
 test("each translation uses its language's script", () => {
   const script = { zh: /\p{Script=Han}/u, hi: /\p{Script=Devanagari}/u, es: /\p{Script=Latin}/u,
-    ar: /\p{Script=Arabic}/u, fr: /\p{Script=Latin}/u, bn: /\p{Script=Bengali}/u };
+    ar: /\p{Script=Arabic}/u, fr: /\p{Script=Latin}/u, bn: /\p{Script=Bengali}/u, it: /\p{Script=Latin}/u };
   for (const [text, row] of Object.entries(TRANSLATIONS))
     row.forEach((t, i) => assert.match(t, script[ORDER[i]], text));
 });

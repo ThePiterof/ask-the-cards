@@ -17,9 +17,9 @@ the same thing twice can give two different answers.
 
 The page and all 150 cards come in the seven languages with the most speakers,
 counting native and second-language speakers: English, Mandarin Chinese, Hindi,
-Spanish, Modern Standard Arabic, French and Bengali. Arabic is laid out right to
-left. The page starts in your browser's language if it is one of the seven, and
-in English otherwise. It remembers the language you pick.
+Spanish, Modern Standard Arabic, French and Bengali. Italian is there too.
+Arabic is laid out right to left. The page starts in your browser's language if
+it is one of these eight, and in English otherwise. It remembers the language you pick.
 
 The translations were written by an AI and have not been checked by native
 speakers. Corrections go in `languages.js`.
