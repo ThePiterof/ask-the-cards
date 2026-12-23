@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ask the cards</title>
-<meta name="claude:search" content="A fortune-telling card game. Type a yes-or-no question and a random card flips over with an answer: a sun for yes, a moon for no, a cloud for maybe. The deck has 150 cards on a cherry-red table and keeps a list of recent questions. Similar to a Magic 8 Ball, an oracle deck or a yes/no tarot.">
+<meta name="claude:search" content="A fortune-telling card game. Type a yes-or-no question and a random card flips over with an answer: a sun for yes, a moon for no, a cloud for maybe. The deck has 150 cards on a cherry-red table and keeps a list of recent questions. It works in English, Chinese, Hindi, Spanish, Arabic, French and Bengali. Similar to a Magic 8 Ball, an oracle deck or a yes/no tarot.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -12,14 +12,18 @@
 html,body{min-height:100%}
 body{margin:0;background:var(--red);color:#fff;font:17px/1.5 Figtree,system-ui,sans-serif}
 .felt{overflow:clip;min-height:100vh}
-h1,.answer,.corner{font-family:Caprasimo,Georgia,serif;font-weight:400}
+h1,.answer,.corner{font-family:var(--letters,Caprasimo),Georgia,serif;font-weight:var(--weight,400)}
 main{position:relative;isolation:isolate;max-width:1160px;min-height:100vh;margin:auto;padding:clamp(20px,4vw,56px) max(16px,4vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,6vw,88px);row-gap:28px}
 .ask,.past{position:relative;z-index:1}
 .ask{align-self:end;padding-top:clamp(0px,8vh,90px)}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);line-height:var(--leading,1.05);margin:0 0 10px;text-wrap:balance}
+.lang{display:flex;align-items:center;gap:8px;margin-bottom:clamp(8px,2vh,18px)}
+select{appearance:none;-webkit-appearance:none;min-height:44px;border:2px solid #ffffff8c;border-radius:12px;padding:0 38px 0 14px;color:#fff;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
+[dir=rtl] select{padding:0 14px 0 38px;background-position:left 14px center}
+option{color:var(--ink);background:#fff}
 .ask p{margin:0 0 22px;max-width:40ch}
 label{display:block;font-weight:700;margin-bottom:6px}
-textarea{display:block;width:100%;min-height:84px;resize:none;border:0;border-radius:14px;padding:14px 16px;background:#fff;color:var(--ink);font:600 18px/1.4 Figtree,system-ui,sans-serif}
+textarea{display:block;width:100%;min-height:84px;resize:none;unicode-bidi:plaintext;text-align:start;border:0;border-radius:14px;padding:14px 16px;background:#fff;color:var(--ink);font:600 18px/1.4 Figtree,system-ui,sans-serif}
 textarea::placeholder{color:#7d5560;font-weight:400}
 button{font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;min-height:44px}
 #draw{width:100%;min-height:56px;margin-top:12px;border:0;border-radius:14px;background:var(--sun);color:var(--ink);font-size:19px;box-shadow:0 5px 0 #7d0a23}
@@ -43,9 +47,9 @@ textarea:focus-visible{outline-color:var(--sun)}
 .face.yes{background:var(--sun)}
 .face.no{background:var(--night);color:#fff}
 .face.maybe{background:#bfe3f2}
-.answer{margin:0;padding:0 26px 44px;display:grid;place-items:center;text-align:center;text-wrap:balance;font-size:9.2cqw;line-height:1.12}
-.corner{position:absolute;top:10px;left:15px;font-size:20px;line-height:1.2}
-.corner+.corner{top:auto;left:auto;bottom:10px;right:15px;rotate:180deg}
+.answer{margin:0;padding:0 26px 44px;display:grid;place-items:center;text-align:center;text-wrap:balance;font-size:9.2cqw;line-height:var(--leading,1.12)}
+.corner{position:absolute;top:10px;inset-inline-start:15px;font-size:20px;line-height:1.2}
+.corner+.corner{top:auto;inset-inline-start:auto;bottom:10px;inset-inline-end:15px;rotate:180deg}
 
 .past{align-self:start}
 .past header{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -53,7 +57,9 @@ h2{font-size:18px;margin:0}
 #clear{background:none;border:0;color:#fff;font-size:16px;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
 ol{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:10px 0;border-top:1px solid #ffffff59;overflow-wrap:anywhere}
-li b{max-width:22ch;text-align:right}
+li span{unicode-bidi:plaintext;text-align:left}
+[dir=rtl] li span{text-align:right}
+li b{max-width:22ch;text-align:end}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 
@@ -74,9 +80,13 @@ li b{max-width:22ch;text-align:right}
 <div class="felt">
 <main>
   <form class="ask" id="form">
-    <h1>Ask the cards</h1>
-    <p>Think of a yes-or-no question, type it, and turn over one card out of 150.</p>
-    <label for="question">Your question</label>
+    <div class="lang">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-9 10 0 20q9-10 0-20Z"/></svg>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <h1 data-t="title">Ask the cards</h1>
+    <p data-t="intro">Think of a yes-or-no question, type it, and turn over one card out of 150.</p>
+    <label for="question" data-t="label">Your question</label>
     <textarea id="question" rows="2" maxlength="200" placeholder="Will I pass the exam?" enterkeyhint="go"></textarea>
     <button id="draw">Draw a card</button>
     <p class="hint" id="hint" role="status"></p>
@@ -95,18 +105,25 @@ li b{max-width:22ch;text-align:right}
   </div>
 
   <section class="past" id="past" hidden>
-    <header><h2>Earlier questions</h2><button id="clear" type="button">Clear</button></header>
+    <header><h2 data-t="past">Earlier questions</h2><button id="clear" type="button" data-t="clear">Clear</button></header>
     <ol id="list"></ol>
   </section>
 </main>
 </div>
 
 <script src="answers.js"></script>
+<script src="languages.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
-const LABEL = { yes: "Yes", no: "No", maybe: "Maybe" };
-const KEY = "ask-the-cards:history";
+const KEY = "ask-the-cards:history", LANG_KEY = "ask-the-cards:language";
+
+// The saved choice, else the first browser language we have, else English.
+let lang = "en";
+try { lang = localStorage.getItem(LANG_KEY); } catch {}
+if (!Object.hasOwn(LANGUAGES, lang))
+  lang = (navigator.languages || []).map(l => l.split("-")[0]).find(l => Object.hasOwn(LANGUAGES, l)) || "en";
+const t = key => LANGUAGES[lang].ui[key];
 
 const rays = (n, cx, cy, r1, r2, w, fill) => Array.from({ length: n }, (_, i) =>
   `<path transform="rotate(${i * 360 / n} ${cx} ${cy})" d="M${cx - w} ${cy - r1}L${cx} ${cy - r2}L${cx + w} ${cy - r1}Z" fill="${fill}"/>`).join("");
@@ -154,25 +171,53 @@ function showHistory() {
   $("past").hidden = !rows.length;
   $("list").replaceChildren(...rows.map(h => {
     const li = document.createElement("li"), q = document.createElement("span"), a = document.createElement("b");
-    q.textContent = h.q; a.textContent = h.a;
+    q.textContent = h.q; a.textContent = translate(h.a, lang);
     li.append(q, a);
     return li;
   }));
 }
 
-function turnUp() {
+// Cards and history are kept in English and translated when shown, so
+// changing language also changes the card on the table.
+function showFace() {
   $("face").className = "side face " + current.tone;
   $("face").innerHTML = PICTURE[current.tone] + `<p class="answer"></p><span class="corner"></span><span class="corner"></span>`;
-  $("face").querySelector(".answer").textContent = current.text;
-  $("face").querySelectorAll(".corner").forEach(c => c.textContent = LABEL[current.tone]);
+  $("face").querySelector(".answer").textContent = translate(current.text, lang);
+  $("face").querySelectorAll(".corner").forEach(c => c.textContent = t(current.tone));
+  $("spoken").textContent = `${t(current.tone)}: ${translate(current.text, lang)}`;
+}
+
+function turnUp() {
+  showFace();
   $("card").classList.add("up");
-  $("spoken").textContent = `${LABEL[current.tone]} card: ${current.text}`;
+}
+
+function showLanguage() {
+  const { dir = "ltr", tag = lang, font, weight } = LANGUAGES[lang], root = document.documentElement;
+  if (font && !$("font-" + lang)) {
+    const link = Object.assign(document.createElement("link"), { id: "font-" + lang, rel: "stylesheet",
+      href: `https://fonts.googleapis.com/css2?family=${font.replaceAll(" ", "+")}:wght@${weight}&display=swap` });
+    document.head.append(link);
+  }
+  root.lang = tag;
+  root.dir = dir;
+  for (const [name, value] of [["--letters", font && `"${font}"`], ["--weight", weight], ["--leading", font && 1.25]])
+    value ? root.style.setProperty(name, value) : root.style.removeProperty(name);
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  $("language").value = lang;
+  $("language").ariaLabel = t("language");
+  $("question").placeholder = t("example");
+  $("draw").textContent = t(current ? "again" : "draw");
+  $("hint").textContent = "";
+  if ($("card").classList.contains("up")) showFace();
+  showHistory();
 }
 
 function ask() {
   const q = $("question").value.trim();
   if (!q) {
-    $("hint").textContent = "Type a question first.";
+    $("hint").textContent = t("empty");
     $("question").focus();
     return;
   }
@@ -181,7 +226,7 @@ function ask() {
   history = [{ q, a: current.text }, ...history].slice(0, 30);
   save();
   showHistory();
-  $("draw").textContent = "Draw another card";
+  $("draw").textContent = t("again");
   $("spoken").textContent = "";
 
   // Put the old card face down before the new one is turned over.
@@ -202,6 +247,12 @@ $("question").addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); }
 });
 $("question").addEventListener("input", () => { $("hint").textContent = ""; });
+$("language").replaceChildren(...Object.entries(LANGUAGES).map(([id, l]) => new Option(l.name, id)));
+$("language").addEventListener("change", e => {
+  lang = e.target.value;
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  showLanguage();
+});
 $("clear").addEventListener("click", () => {
   history = current ? history.slice(0, 1) : [];
   save();
@@ -214,8 +265,8 @@ const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ q: $("question").value, current }));
 const start = d => {
   if (d?.q) $("question").value = d.q;
-  if (d?.current && LABEL[d.current.tone]) { current = d.current; turnUp(); $("draw").textContent = "Draw another card"; }
-  showHistory();
+  if (d?.current && PICTURE[d.current.tone]) { current = d.current; turnUp(); }
+  showLanguage();
 };
 hot?.ready ? hot.ready(start) : start(hot?.data);
 }
